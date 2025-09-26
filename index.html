@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parul University - Lost & Found</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="university-logo">
+                <img src="images/parul-logo.svg" alt="Parul University" class="logo" onerror="this.style.display='none'">
+            </div>
+            <h1>🎓 Parul University</h1>
+            <h2>Lost & Found System</h2>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('report')">Report Item</button>
+            <button class="tab-btn" onclick="showTab('search')">Search Items</button>
+            <button class="tab-btn" onclick="showTab('all')">All Records</button>
+        </nav>
+
+        <!-- Report Item Tab -->
+        <div id="report" class="tab-content active">
+            <div class="form-section">
+                <h2>Report Lost/Found Item</h2>
+                <form id="reportForm">
+                    <div class="form-group">
+                        <label>Item Type:</label>
+                        <select id="itemType" required>
+                            <option value="Lost">Lost Item</option>
+                            <option value="Found">Found Item</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description:</label>
+                        <textarea id="description" placeholder="Describe the item..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Image (Optional):</label>
+                        <input type="file" id="itemImage" accept="image/*" onchange="previewImage(this)">
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Location Found/Lost:</label>
+                        <select id="location" required>
+                            <option value="">Select Location</option>
+                            <option value="Library">Library</option>
+                            <option value="Cafeteria">Cafeteria</option>
+                            <option value="Hostel">Hostel</option>
+                            <option value="Academic Block A">Academic Block A</option>
+                            <option value="Academic Block B">Academic Block B</option>
+                            <option value="Sports Complex">Sports Complex</option>
+                            <option value="Parking Area">Parking Area</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Your Name:</label>
+                        <input type="text" id="reporter" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number:</label>
+                        <input type="tel" id="contact" placeholder="Enter your contact number" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Report</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Search Tab -->
+        <div id="search" class="tab-content">
+            <div class="form-section">
+                <h2>Search Items</h2>
+                <div class="search-box">
+                    <input type="text" id="searchKeyword" placeholder="Enter keyword to search...">
+                    <button onclick="searchItems()" class="btn btn-secondary">Search</button>
+                </div>
+                <div id="searchResults" class="results"></div>
+            </div>
+        </div>
+
+        <!-- All Records Tab -->
+        <div id="all" class="tab-content">
+            <div class="form-section">
+                <h2>All Records</h2>
+                <button onclick="loadAllItems()" class="btn btn-secondary">Refresh</button>
+                <div id="allResults" class="results"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
